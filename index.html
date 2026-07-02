@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio | Nisa Widiatul Uhya</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Playfair+Display:ital,wght@1,400&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #030712; 
+            --bg-accent: #0f172a; 
+            --primary-accent: #2dd4bf; /* Teal Modern */
+            --secondary-accent: #818cf8; /* Indigo */
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(45, 212, 191, 0.2);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        :root.light-mode {
+            --bg-dark: #f8fafc;
+            --bg-accent: #f1f5f9;
+            --primary-accent: #14b8a6;
+            --secondary-accent: #6366f1;
+            --card-bg: rgba(226, 232, 240, 0.6);
+            --glass-border: rgba(20, 184, 166, 0.2);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at top right, var(--bg-accent), transparent),
+                              radial-gradient(circle at bottom left, #1e1b4b, var(--bg-dark));
+            background-attachment: fixed;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.light-mode {
+            background-image: radial-gradient(circle at top right, #e0f2fe, transparent),
+                              radial-gradient(circle at bottom left, #f0f4f8, #f8fafc);
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(45, 212, 191, 0.05);
+        }
+
+        .container { max-width: 1450px; margin: 0 auto; padding: 0 2rem; width: 100%; }
+        .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; font-weight: 700; }
+        .section-title span { color: var(--primary-accent); text-shadow: 0 0 15px rgba(45, 212, 191, 0.3); }
+
+        /* Navbar */
+        nav {
+            position: fixed; top: 0; width: 100%; height: 80px; display: flex; align-items: center; z-index: 1000;
+            background: rgba(3, 7, 18, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-border);
+            transition: background-color 0.3s;
+        }
+
+        body.light-mode nav {
+            background: rgba(248, 250, 252, 0.8);
+        }
+
+        nav .container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; }
+        .logo span { color: var(--primary-accent); }
+
+        /* Nav Links + Controls Combined */
+        .nav-controls-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary-accent); }
+
+        /* Controls - Inline */
+        .controls-bar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            border: none;
+            backdrop-filter: none;
+            display: flex;
+            gap: 8px;
+        }
+
+        .theme-btn {
+            padding: 6px 8px;
+            background: transparent;
+            color: var(--text-main);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .theme-btn.active {
+            background: rgba(45, 212, 191, 0.1);
+            color: var(--primary-accent);
+        }
+
+        .theme-btn:hover {
+            color: var(--primary-accent);
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 6px;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            border: none;
+            backdrop-filter: none;
+        }
+
+        .lang-btn {
+            padding: 5px 8px;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: rgba(45, 212, 191, 0.1);
+            color: var(--primary-accent);
+            border-color: var(--primary-accent);
+        }
+
+        .lang-btn:hover {
+            border-color: var(--primary-accent);
+            color: var(--primary-accent);
+        }
+
+        /* Hero */
+        .hero { text-align: center; }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 3.8rem); margin-bottom: 1.5rem; line-height: 1.2; }
+        .hero .welcome-span { font-family: 'Playfair Display', serif; font-style: italic; color: var(--secondary-accent); }
+
+        /* Glass Card Base */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        body.light-mode .glass-card {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-accent);
+            box-shadow: 0 20px 40px -10px rgba(45, 212, 191, 0.15);
+        }
+
+        /* About Section */
+        .about-wrapper { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
+        .img-container { position: relative; justify-self: center; display: flex; align-items: center; justify-content: center; }
+        .img-container::before {
+            content: ""; position: absolute; width: 350px; height: 350px;
+            background: radial-gradient(circle, rgba(45, 212, 191, 0.2) 0%, transparent 70%);
+            border-radius: 50%; z-index: 0;
+        }
+        .profile-img-about { width: 400px; height: 400px; border-radius: 24px; border: 2px solid var(--glass-border); object-fit: cover; position: relative; z-index: 1; animation: slideInProfile 0.8s ease-out; }
+        .glass-card-about { padding: 5rem; min-height: 600px; display: flex; flex-direction: column; justify-content: center; animation: slideInRight 0.8s ease-out; }
+        
+        @keyframes slideInProfile {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .button-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+        .btn-cv { background-color: transparent; color: var(--primary-accent); border: 2px solid var(--primary-accent); }
+        .btn-cv:hover { background-color: var(--primary-accent); color: var(--bg-dark); }
+
+        @media (min-width: 768px) {
+            .about-wrapper { grid-template-columns: 2fr 2fr; }
+            .img-container { order: 2; } 
+            .glass-card-about { order: 1; }
+        }
+
+        /* Pendidikan Styles */
+        .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .edu-card { text-align: center; border-bottom: 3px solid transparent; animation: slideDownEdu 0.6s ease-out backwards; }
+        
+        .edu-card:nth-child(1) { animation-delay: 0.1s; }
+        .edu-card:nth-child(2) { animation-delay: 0.2s; }
+        .edu-card:nth-child(3) { animation-delay: 0.3s; }
+        .edu-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideDownEdu {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .edu-logo { width: 70px; height: 70px; margin-bottom: 15px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); }
+        
+        .edu-icon-container {
+            width: 70px; height: 70px; margin: 0 auto 15px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(45, 212, 191, 0.1); border-radius: 50%;
+            border: 1px solid var(--glass-border);
+        }
+        .edu-generic-icon { font-size: 2rem; color: var(--primary-accent); }
+
+        /* Showcase Tabs */
+        .tabs { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .tab-btn {
+            background: transparent; color: var(--text-main); border: 1px solid var(--glass-border);
+            padding: 0.7rem 1.8rem; border-radius: 8px; cursor: pointer; transition: 0.3s; font-weight: 600;
+        }
+        .tab-btn.active { background: var(--primary-accent); color: var(--bg-dark); box-shadow: 0 0 20px rgba(45, 212, 191, 0.4); border-color: var(--primary-accent); }
+        .tab-content { display: none; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 5rem; }
+        .tab-content.active { display: grid; }
+
+        /* Project Card Animation */
+        #projects .glass-card {
+            animation: zoomInProject 0.6s ease-out backwards;
+        }
+
+        #projects .glass-card:nth-child(1) { animation-delay: 0.1s; }
+        #projects .glass-card:nth-child(2) { animation-delay: 0.2s; }
+        #projects .glass-card:nth-child(3) { animation-delay: 0.3s; }
+        #projects .glass-card:nth-child(4) { animation-delay: 0.4s; }
+        #projects .glass-card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes zoomInProject {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Sertifikat Card Animation */
+        #certs .glass-card {
+            animation: slideInCert 0.6s ease-out backwards;
+        }
+
+        #certs .glass-card:nth-child(1) { animation-delay: 0.1s; }
+        #certs .glass-card:nth-child(2) { animation-delay: 0.2s; }
+        #certs .glass-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes slideInCert {
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Sertifikat Specific Styling */
+        .cert-card {
+            background: #111827;
+            padding: 1.5rem;
+            text-align: left;
+            position: relative;
+            cursor: pointer;
+        }
+
+        body.light-mode .cert-card {
+            background: #f1f5f9;
+        }
+
+        .cert-card:hover {
+            cursor: pointer;
+        }
+
+        .cert-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+        .cert-badge { background: rgba(45, 212, 191, 0.1); color: var(--primary-accent); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; border: 1px solid var(--glass-border); }
+        .cert-date { color: var(--text-muted); font-size: 0.8rem; }
+        .cert-img-frame { 
+            width: 100%; aspect-ratio: 4/3; background: #1e293b; border-radius: 8px; overflow: hidden; 
+            margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+        }
+
+        body.light-mode .cert-img-frame {
+            background: #e2e8f0;
+        }
+
+        .cert-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            animation: fadeInModal 0.3s ease-out;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--bg-dark);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: slideUpModal 0.3s ease-out;
+        }
+
+        body.light-mode .modal-content {
+            background: #f8fafc;
+        }
+
+        @keyframes slideUpModal {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-muted);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--primary-accent);
+        }
+
+        .modal-img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            max-height: 400px;
+            object-fit: cover;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .modal-desc {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Dokumentasi Proyek Styles - Updated for Slider */
+        .doc-wrapper {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .doc-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            gap: 20px;
+            padding: 20px 0;
+        }
+        .doc-item {
+            flex: 0 0 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--glass-border);
+            transition: 0.3s;
+        }
+        .doc-item:hover {
+            transform: scale(1.05);
+            border-color: var(--primary-accent);
+        }
+        .doc-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+        .doc-nav-btns {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .doc-nav-btns button {
+            background: transparent;
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .doc-nav-btns button:hover {
+            background: var(--primary-accent);
+            color: var(--bg-dark);
+            border-color: var(--primary-accent);
+        }
+
+        /* Quote Section */
+        .quote-section {
+            min-height: auto;
+            padding: 60px 0;
+        }
+
+        .quote-card {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            animation: zoomInQuote 0.6s ease-out;
+        }
+
+        @keyframes zoomInQuote {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: var(--primary-accent);
+            margin-bottom: 1rem;
+        }
+
+        .quote-text {
+            font-size: 1.3rem;
+            font-weight: 500;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            font-style: italic;
+        }
+
+        .quote-author {
+            color: var(--primary-accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Project Specific Button */
+        .btn-visit {
+            color: var(--primary-accent); text-decoration: none; font-size: 0.75rem; 
+            border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 6px;
+            transition: 0.3s; display: inline-flex; align-items: center; gap: 5px;
+        }
+        .btn-visit:hover { background: var(--primary-accent); color: var(--bg-dark); border-color: var(--primary-accent); }
+
+        /* Skills & Contact */
+        .tech-item-small { padding: 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+        .tech-item-small img { width: 50px; height: 50px; }
+        .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .contact-links { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+        .social-link {
+            display: flex; align-items: center; gap: 15px; background: var(--card-bg);
+            padding: 1.2rem; border-radius: 12px; border: 1px solid var(--glass-border);
+            font-size: 0.9rem; color: var(--text-main); text-decoration: none; transition: 0.3s;
+        }
+        .social-link:hover { border-color: var(--primary-accent); transform: translateX(8px); background: rgba(45, 212, 191, 0.1); }
+
+        .btn {
+            background-color: var(--primary-accent); color: var(--bg-dark); padding: 0.9rem 2.2rem; border-radius: 12px;
+            font-weight: 700; transition: 0.3s; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; 
+            text-decoration: none; width: fit-content;
+        }
+
+        footer { padding: 4rem 0; text-align: center; background: #020617; border-top: 1px solid var(--glass-border); color: var(--text-muted); }
+
+        body.light-mode footer {
+            background: #f1f5f9;
+        }
+
+        /* ===== RESPONSIVE MEDIA QUERIES ===== */
+
+        /* Extra Small Devices (320px - 480px) */
+        @media (max-width: 480px) {
+            .container { padding: 0 1rem; }
+            
+            section { 
+                min-height: auto; 
+                padding: 60px 0;
+            }
+            
+            .section-title { 
+                font-size: 1.8rem; 
+                margin-bottom: 2rem; 
+            }
+            
+            nav { height: 70px; }
+            
+            .logo { font-size: 1.1rem; letter-spacing: 0.5px; }
+            
+            .nav-links { display: none; }
+            
+            .nav-controls-wrapper {
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+            }
+
+            .controls-bar {
+                gap: 8px;
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .theme-btn {
+                padding: 4px 6px;
+                font-size: 0.9rem;
+            }
+            
+            .lang-btn {
+                padding: 4px 6px;
+                font-size: 0.6rem;
+            }
+            
+            .hero h1 { 
+                font-size: 1.8rem; 
+                margin-bottom: 1rem;
+            }
+            
+            .hero p { 
+                font-size: 0.9rem !important; 
+                letter-spacing: 0.5px !important;
+            }
+            
+            .about-wrapper { 
+                grid-template-columns: 1fr; 
+                gap: 2rem; 
+            }
+            
+            .profile-img-about { 
+                width: 250px; 
+                height: 250px; 
+            }
+            
+            .img-container::before {
+                width: 250px; 
+                height: 250px;
+            }
+            
+            .glass-card-about { 
+                padding: 2rem; 
+                min-height: auto;
+            }
+            
+            .glass-card-about h3 { font-size: 1.1rem; }
+            .glass-card-about span { font-size: 1.8rem !important; }
+            .glass-card-about p { font-size: 0.95rem !important; }
+            
+            .button-group { 
+                flex-direction: column; 
+                gap: 0.8rem;
+            }
+            
+            .btn, .btn-cv {
+                width: 100%;
+                justify-content: center;
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .edu-grid { 
+                grid-template-columns: 1fr; 
+                gap: 1rem;
+            }
+            
+            .edu-icon-container {
+                width: 60px; 
+                height: 60px;
+            }
+            
+            .edu-generic-icon { font-size: 1.5rem; }
+            
+            .tab-menu-box {
+                flex-wrap: wrap;
+                padding: 6px !important;
+                max-width: 100% !important;
+                gap: 6px !important;
+            }
+            
+            .tab-btn {
+                padding: 8px 12px !important;
+                font-size: 0.8rem;
+                flex: 1;
+                min-width: 70px;
+            }
+            
+            #projects > div,
+            #certs > div,
+            #tech > div {
+                grid-template-columns: 1fr !important;
+                gap: 15px !important;
+            }
+            
+            #tech > div {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+            
+            .glass-card {
+                padding: 1.5rem;
+            }
+            
+            .glass-card h3 { font-size: 1rem; }
+            
+            .btn-visit {
+                font-size: 0.7rem;
+                padding: 3px 8px;
+            }
+            
+            .doc-item { 
+                flex: 0 0 200px;
+            }
+            
+            .doc-item img {
+                height: 250px;
+            }
+            
+            .doc-nav-btns button {
+                width: 35px;
+                height: 35px;
+                font-size: 0.8rem;
+            }
+            
+            .quote-card {
+                padding: 1.5rem;
+            }
+            
+            .quote-text {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+            
+            .quote-icon { font-size: 2rem; }
+            
+            .quote-author { font-size: 0.95rem; }
+            
+            .contact-content { 
+                grid-template-columns: 1fr; 
+                gap: 2rem;
+            }
+            
+            .contact-links { 
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .glass-card[style*="height: 350px"] {
+                height: 250px !important;
+            }
+            
+            .social-link {
+                padding: 1rem;
+                font-size: 0.85rem;
+                gap: 10px;
+            }
+            
+            .social-link i { font-size: 1.2rem !important; }
+            
+            footer { 
+                padding: 2rem 0;
+                font-size: 0.85rem;
+            }
+        }
+        
+        /* Small Devices (481px - 768px) */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .container { padding: 0 1.5rem; }
+            
+            section { 
+                min-height: auto;
+                padding: 80px 0;
+            }
+            
+            .section-title { 
+                font-size: 2rem; 
+                margin-bottom: 2.5rem;
+            }
+            
+            nav { height: 75px; }
+            
+            .logo { font-size: 1.2rem; }
+            
+            .nav-links { display: none; }
+            
+            .controls-bar {
+                gap: 10px;
+            }
+            
+            .lang-btn {
+                padding: 6px 8px;
+                font-size: 0.7rem;
+            }
+            
+            .hero h1 { 
+                font-size: 2.2rem; 
+                margin-bottom: 1.2rem;
+            }
+            
+            .hero p { 
+                font-size: 1rem !important;
+            }
+            
+            .about-wrapper { 
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            
+            .profile-img-about { 
+                width: 300px; 
+                height: 300px;
+            }
+            
+            .img-container::before {
+                width: 300px; 
+                height: 300px;
+            }
+            
+            .glass-card-about { 
+                padding: 2.5rem; 
+                min-height: auto;
+            }
+            
+            .glass-card-about h3 { font-size: 1.3rem; }
+            .glass-card-about span { font-size: 2rem !important; }
+            .glass-card-about p { font-size: 1rem !important; }
+            
+            .button-group { 
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn, .btn-cv {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .edu-grid { 
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.2rem;
+            }
+            
+            .tab-menu-box {
+                max-width: 100% !important;
+                flex-wrap: wrap;
+                gap: 8px !important;
+            }
+            
+            .tab-btn {
+                flex: 1;
+                padding: 10px 15px !important;
+            }
+            
+            #projects > div,
+            #certs > div {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 20px !important;
+            }
+            
+            #tech > div {
+                grid-template-columns: repeat(4, 1fr) !important;
+            }
+            
+            .doc-item { 
+                flex: 0 0 250px;
+            }
+            
+            .doc-item img {
+                height: 320px;
+            }
+            
+            .contact-content { 
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            
+            .contact-links { 
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .glass-card[style*="height: 350px"] {
+                height: 300px !important;
+            }
+        }
+        
+        /* Medium Devices / Tablets (769px - 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .container { padding: 0 2rem; }
+            
+            section { 
+                padding: 80px 0;
+            }
+            
+            .section-title { 
+                font-size: 2.2rem; 
+                margin-bottom: 2.5rem;
+            }
+            
+            .logo { font-size: 1.3rem; }
+            
+            .hero h1 { font-size: 2.8rem; }
+            
+            .about-wrapper { 
+                grid-template-columns: 1.5fr 1.5fr;
+                gap: 2.5rem;
+            }
+            
+            .profile-img-about { 
+                width: 350px; 
+                height: 350px;
+            }
+            
+            .img-container::before {
+                width: 350px; 
+                height: 350px;
+            }
+            
+            .glass-card-about { 
+                padding: 3rem; 
+            }
+            
+            .edu-grid { 
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            
+            #projects > div,
+            #certs > div {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 20px !important;
+            }
+            
+            #tech > div {
+                grid-template-columns: repeat(5, 1fr) !important;
+            }
+            
+            .tab-menu-box {
+                max-width: 500px !important;
+            }
+            
+            .doc-item { 
+                flex: 0 0 280px;
+            }
+            
+            .contact-content { 
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo"><span>NISA</span> WIDIATUL UHYA</div>
+            <div class="nav-controls-wrapper">
+                <div class="nav-links">
+                    <a href="#home" data-lang-id="nav_home" data-lang-en="Home" data-lang-zh="Home">Home</a>
+                    <a href="#about" data-lang-id="nav_about" data-lang-en="About" data-lang-zh="About">About</a>
+                    <a href="#pendidikan" data-lang-id="nav_pendidikan" data-lang-en="Education" data-lang-zh="Education">Pendidikan</a>
+                    <a href="#showcase" data-lang-id="nav_showcase" data-lang-en="Showcase" data-lang-zh="Showcase">Showcase</a>
+                    <a href="#contact" data-lang-id="nav_contact" data-lang-en="Contact" data-lang-zh="Contact">Kontak</a>
+                </div>
+                <div class="controls-bar">
+                    <div class="theme-toggle">
+                        <button class="theme-btn active" onclick="setTheme('dark')" title="Mode Gelap">🌙</button>
+                        <button class="theme-btn" onclick="setTheme('light')" title="Mode Terang">☀️</button>
+                    </div>
+                    <div class="language-switcher">
+                        <button class="lang-btn active" onclick="setLanguage('id')">ID</button>
+                        <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+                        <button class="lang-btn" onclick="setLanguage('zh')">中文</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1 data-aos="fade-right">
+                <span class="welcome-span" data-lang-id="hero_welcome" data-lang-en="Welcome" data-lang-zh="欢迎">Welcome</span> 
+                <span data-lang-id="hero_to" data-lang-en="To My" data-lang-zh="到我的">To My</span> <br> 
+                [ <span data-lang-id="hero_portfolio" data-lang-en="Portfolio Website" data-lang-zh="作品集网站">Portfolio Website</span> ]
+            </h1>
+            <p data-aos="fade-right" data-aos-delay="300" style="color: var(--text-muted); font-size: 1.2rem; letter-spacing: 1px;">
+                <span data-lang-id="hero_desc_1" data-lang-en="Computer Science Student" data-lang-zh="计算机科学学生">Mahasiswi Teknik Informatika</span> 
+                • <span data-lang-id="hero_desc_2" data-lang-en="Jabal Ghafur University" data-lang-zh="杰巴尔加法大学">Universitas Jabal Ghafur</span>
+            </p>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span data-lang-id="about_title" data-lang-en="About" data-lang-zh="关于">About</span> 
+                <span data-lang-id="about_me" data-lang-en="Me" data-lang-zh="我">Me</span>
+            </h2>
+            <div class="about-wrapper">
+                <div class="img-container" data-aos="zoom-in">
+                    <img src="profil1.jpeg" alt="Nisa Widiatul Uhya" class="profile-img-about">
+                </div>
+                <div class="glass-card glass-card-about" data-aos="fade-right">
+                    <h3 data-lang-id="about_hello" data-lang-en="Hello, I'm" data-lang-zh="你好，我是">Hello, I'm <br></h3>
+                    <span style="color: var(--primary-accent); font-size: 2.5rem; font-weight: 800;">Nisa Widiatul Uhya</span>
+                    <br><br>
+                    <p style="font-size: 1.1rem; line-height: 1.6;" data-lang-id="about_desc1" data-lang-en="I am a Computer Science student at Jabal Ghafur University. I have high enthusiasm in building attractive digital experiences through Web and UI/UX Design." data-lang-zh="我是杰巴尔加法大学计算机科学专业的学生。我对通过Web和UI/UX设计构建吸引人的数字体验充满热情。">Saya mahasiswi Teknik Informatika di <strong>Universitas Jabal Ghafur</strong>. Memiliki antusiasme tinggi dalam membangun pengalaman digital yang menarik melalui pengembangan Web dan UI/UX Design.</p>
+                    <br>
+                    <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text-muted);" data-lang-id="about_desc2" data-lang-en="This website is a platform for me to summarize all my works, academic history, and technical skills that I have in one professional portfolio." data-lang-zh="这个网站是我的平台，用来总结我的所有作品、学术历史和我拥有的技术技能，形成一个专业作品集。">Website ini merupakan wadah bagi saya untuk merangkum seluruh hasil karya, riwayat akademik, serta kemampuan teknis yang saya miliki dalam satu portofolio profesional.</p>
+                    
+                    <div class="button-group">
+                        <a href="#contact" class="btn" data-lang-id="btn_contact" data-lang-en="Contact Me" data-lang-zh="联系我">Hubungi Saya <i class="fas fa-arrow-right"></i></a>
+                        <a href="cv nisa widiatul uhya.pdf" download class="btn btn-cv" data-lang-id="btn_cv" data-lang-en="Download CV (PDF)" data-lang-zh="下载简历 (PDF)">Unduh CV (PDF) <i class="fas fa-file-download"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pendidikan">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span data-lang-id="edu_riwayat" data-lang-en="Education" data-lang-zh="教育">Riwayat</span> 
+                <span data-lang-id="edu_pendidikan" data-lang-en="History" data-lang-zh="历史">Pendidikan</span>
+            </h2>
+            <div class="edu-grid">
+                <div class="glass-card edu-card" data-aos="fade-right" data-aos-delay="100">
+                    <div class="edu-icon-container"><i class="fas fa-school edu-generic-icon"></i></div>
+                    <h4 data-lang-id="edu_1" data-lang-en="MIN 29 IE LEUBEU" data-lang-zh="MIN 29 IE LEUBEU">MIN 29 IE LEUBEU</h4>
+                    <p style="color: var(--primary-accent);" data-lang-id="edu_year_1" data-lang-en="Graduated: 2018" data-lang-zh="毕业: 2018">Lulus Tahun: 2018</p>
+                </div>
+                <div class="glass-card edu-card" data-aos="fade-right" data-aos-delay="200">
+                    <div class="edu-icon-container"><i class="fas fa-book-reader edu-generic-icon"></i></div>
+                    <h4 data-lang-id="edu_2" data-lang-en="MTsN NURUL HIKMAH" data-lang-zh="MTsN NURUL HIKMAH">MTsN NURUL HIKMAH</h4>
+                    <p style="color: var(--primary-accent);" data-lang-id="edu_year_2" data-lang-en="Graduated: 2021" data-lang-zh="毕业: 2021">Lulus Tahun: 2021</p>
+                </div>
+                <div class="glass-card edu-card" data-aos="fade-right" data-aos-delay="300">
+                    <div class="edu-icon-container"><i class="fas fa-user-graduate edu-generic-icon"></i></div>
+                    <h4 data-lang-id="edu_3" data-lang-en="MAN NURUL HIKMAH" data-lang-zh="MAN NURUL HIKMAH">MAN NURUL HIKMAH</h4>
+                    <p style="color: var(--primary-accent);" data-lang-id="edu_year_3" data-lang-en="Graduated: 2024" data-lang-zh="毕业: 2024">Lulus Tahun: 2024</p>
+                </div>
+                <div class="glass-card edu-card" data-aos="fade-right" data-aos-delay="400">
+                    <div class="edu-icon-container"><i class="fas fa-user-graduate edu-generic-icon"></i></div>
+                    <h4 data-lang-id="edu_4" data-lang-en="Jabal Ghafur University" data-lang-zh="杰巴尔加法大学">Univ. Jabal Ghafur</h4>
+                    <p style="color: var(--primary-accent);" data-lang-id="edu_year_4" data-lang-en="Computer Science (Active)" data-lang-zh="计算机科学（在读）">Teknik Informatika (Aktif)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio-showcase" style="padding: 100px 0;">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up" style="text-align: center; margin-bottom: 40px;">
+            <span data-lang-id="portfolio_title" data-lang-en="Portfolio" data-lang-zh="作品集">Portfolio</span> 
+            <span data-lang-id="portfolio_showcase" data-lang-en="Showcase" data-lang-zh="展示">Showcase</span>
+        </h2>
+
+        <div class="tab-container-wrapper" data-aos="fade-up">
+            <div class="tab-menu-box" style="display: flex; gap: 10px; background: rgba(30, 41, 59, 0.4); padding: 8px; border-radius: 12px; border: 1px solid var(--glass-border); max-width: 600px; margin: 0 auto 40px;">
+                <button onclick="openTab(event, 'projects')" class="tab-btn active-tab" style="flex: 1; padding: 12px; border: none; background: transparent; color: var(--text-muted); cursor: pointer; border-radius: 8px; font-weight: bold;" data-lang-id="tab_projects" data-lang-en="Projects" data-lang-zh="项目">Projects</button>
+                <button onclick="openTab(event, 'certs')" class="tab-btn" style="flex: 1; padding: 12px; border: none; background: transparent; color: var(--text-muted); cursor: pointer; border-radius: 8px; font-weight: bold;" data-lang-id="tab_certs" data-lang-en="Certificates" data-lang-zh="证书">Certificates</button>
+                <button onclick="openTab(event, 'tech')" class="tab-btn" style="flex: 1; padding: 12px; border: none; background: transparent; color: var(--text-muted); cursor: pointer; border-radius: 8px; font-weight: bold;" data-lang-id="tab_tech" data-lang-en="Tech Stack" data-lang-zh="技术栈">Tech Stack</button>
+            </div>
+        </div>
+
+        <div id="projects" class="tab-content active-content">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div class="glass-card" data-aos="zoom-in">
+                    <img src="foto gojek.png" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0 10px;">
+                        <h3 style="margin:0;">NisaRide App</h3>
+                        <a href="https://meunasahbaro91-afk.github.io/nisawidiatuluhya/" class="btn-visit" style="color: var(--primary-accent); text-decoration: none; font-weight: bold;" data-lang-id="btn_visit" data-lang-en="Visit" data-lang-zh="访问">Kunjungi <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;" data-lang-id="project_1_desc" data-lang-en="Online Ojek Pidie." data-lang-zh="在线摩托出租">Ojek Online Pidie.</p>
+                </div>
+                <div class="glass-card" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="wl kosmetik.jpeg" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0 10px;">
+                        <h3 style="margin:0;">NISA COLLECTION</h3>
+                        <a href="https://meunasahbaro91-afk.github.io/NISA-COLLECTION/" class="btn-visit" style="color: var(--primary-accent); text-decoration: none; font-weight: bold;" data-lang-id="btn_visit" data-lang-en="Visit" data-lang-zh="访问">Kunjungi <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;" data-lang-id="project_2_desc" data-lang-en="Sales Website." data-lang-zh="销售网站">web penjualan.</p>
+                </div>
+                <div class="glass-card" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="ibadah.jpeg" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0 10px;">
+                        <h3 style="margin:0;">Layanan Desa MNS Baro</h3>
+                        <a href="https://meunasahbaro91-afk.github.io/layanan-desa-mns-baro/" class="btn-visit" style="color: var(--primary-accent); text-decoration: none; font-weight: bold;" data-lang-id="btn_visit" data-lang-en="Visit" data-lang-zh="访问">Kunjungi <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;" data-lang-id="project_3_desc" data-lang-en="Community Service Website." data-lang-zh="社区服务网站">web layanan masyarakat.</p>
+                </div>
+                <div class="glass-card" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="fto4.png" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0 10px;">
+                        <h3 style="margin:0;">Tugas harian,projeck3 </h3>
+                        <a href="https://utsnisa.infinityfree.io/" class="btn-visit" style="color: var(--primary-accent); text-decoration: none; font-weight: bold;" data-lang-id="btn_visit" data-lang-en="Visit" data-lang-zh="访问">Kunjungi <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;" data-lang-id="project_4_desc" data-lang-en="Automatic Parking." data-lang-zh="自动停车">parkir otomatis.</p>
+                </div>
+                <div class="glass-card" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="foto4.png" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0 10px;">
+                        <h3 style="margin:0;">Dashboard SIM</h3>
+                        <a href="https://meunasahbaro91-afk.github.io/dasbord/" class="btn-visit" style="color: var(--primary-accent); text-decoration: none; font-weight: bold;" data-lang-id="btn_visit" data-lang-en="Visit" data-lang-zh="访问">Kunjungi <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;" data-lang-id="project_5_desc" data-lang-en="Grocery Store." data-lang-zh="杂货店">Toko Sembako.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="certs" class="tab-content" style="display: none;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div class="glass-card" onclick="openModal('cert1')">
+                    <img src="kelas.jpeg" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                        <h3 style="margin:0;" data-lang-id="cert_1" data-lang-en="Class Champion" data-lang-zh="班级冠军">Juara kelas pesantren</h3>
+                        <a onclick="openModal('cert1'); return false;" class="btn-visit" style="color: var(--primary-accent); text-decoration: none; font-weight: bold; cursor: pointer;" data-lang-id="btn_view" data-lang-en="View" data-lang-zh="查看">Lihat <i class="fas fa-eye"></i></a>
+                    </div>
+                </div>
+                <div class="glass-card" onclick="openModal('cert2')">
+                    <img src="ksm.jpeg" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                        <h3 style="margin:0;" data-lang-id="cert_2" data-lang-en="KSM Certificate" data-lang-zh="KSM证书">piagam KSM</h3>
+                        <a onclick="openModal('cert2'); return false;" class="btn-visit" style="color: var(--primary-accent); text-decoration: none; font-weight: bold; cursor: pointer;" data-lang-id="btn_view" data-lang-en="View" data-lang-zh="查看">Lihat <i class="fas fa-eye"></i></a>
+                    </div>
+                </div>
+                <div class="glass-card" onclick="openModal('cert3')">
+                    <img src="pidato.jpeg" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                        <h3 style="margin:0;" data-lang-id="cert_3" data-lang-en="Speech Champion 1st" data-lang-zh="演讲冠军1">Juara 1 Pidato</h3>
+                        <a onclick="openModal('cert3'); return false;" class="btn-visit" style="color: var(--primary-accent); text-decoration: none; font-weight: bold; cursor: pointer;" data-lang-id="btn_view" data-lang-en="View" data-lang-zh="查看">Lihat <i class="fas fa-eye"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tech" class="tab-content" style="display: none;">
+            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; text-align: center;">
+                <div class="glass-card"><i class="fab fa-html5" style="font-size: 2rem; color: #e34c26;"></i><p>HTML</p></div>
+                <div class="glass-card"><i class="fab fa-css3-alt" style="font-size: 2rem; color: #264de4;"></i><p>CSS</p></div>
+                <div class="glass-card"><i class="fab fa-js" style="font-size: 2rem; color: #f7df1e;"></i><p>JavaScript</p></div>
+                <div class="glass-card"><i class="fab fa-php" style="font-size: 2rem; color: #777bb4;"></i><p>PHP</p></div>
+                <div class="glass-card"><i class="fas fa-database" style="font-size: 2rem; color: #4479a1;"></i><p>MySQL</p></div>
+                <div class="glass-card"><i class="fab fa-figma" style="font-size: 2rem; color: #f24e1e;"></i><p>Figma</p></div>
+                <div class="glass-card"><i class="fab fa-bootstrap" style="font-size: 2rem; color: #7952b3;"></i><p>Bootstrap</p></div>
+                <div class="glass-card"><i class="fab fa-laravel" style="font-size: 2rem; color: #ff2d20;"></i><p>Laravel</p></div>
+                <div class="glass-card"><i class="fab fa-react" style="font-size: 2rem; color: #61dbfb;"></i><p>React</p></div>
+                <div class="glass-card"><i class="fab fa-google" style="font-size: 2rem; color: #4285f4;"></i><p>Flutter</p></div>
+                <div class="glass-card"><i class="fab fa-git-alt" style="font-size: 2rem; color: #f05032;"></i><p>Git</p></div>
+                <div class="glass-card"><i class="fas fa-laptop-code" style="font-size: 2rem; color: var(--primary-accent);"></i><p>VS Code</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .active-tab { background: var(--primary-accent) !important; color: var(--bg-dark) !important; }
+    .active-content { animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
+
+<!-- CERTIFICATE MODALS -->
+<div id="cert1Modal" class="modal" onclick="if(event.target === this) closeModal('cert1Modal')">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('cert1Modal')">&times;</button>
+        <img src="kelas.jpeg" alt="Juara kelas pesantren" class="modal-img">
+        <h2 class="modal-title" data-lang-id="cert_1" data-lang-en="Class Champion" data-lang-zh="班级冠军">Juara kelas pesantren</h2>
+        <p class="modal-desc" data-lang-id="cert_1_desc" data-lang-en="Achievement in academic excellence during pesantren education" data-lang-zh="在伊斯兰寄宿学校教育中取得学术成就">Pencapaian prestasi akademik di bidang pembelajaran pesantren</p>
+    </div>
+</div>
+
+<div id="cert2Modal" class="modal" onclick="if(event.target === this) closeModal('cert2Modal')">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('cert2Modal')">&times;</button>
+        <img src="ksm.jpeg" alt="KSM Certificate" class="modal-img">
+        <h2 class="modal-title" data-lang-id="cert_2" data-lang-en="KSM Certificate" data-lang-zh="KSM证书">Piagam KSM</h2>
+        <p class="modal-desc" data-lang-id="cert_2_desc" data-lang-en="Recognition from National Science Olympiad Competition" data-lang-zh="全国科学奥林匹克竞赛认证">Penghargaan dari Kompetisi Olimpiade Sains Nasional</p>
+    </div>
+</div>
+
+<div id="cert3Modal" class="modal" onclick="if(event.target === this) closeModal('cert3Modal')">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('cert3Modal')">&times;</button>
+        <img src="pidato.jpeg" alt="Speech Champion 1st" class="modal-img">
+        <h2 class="modal-title" data-lang-id="cert_3" data-lang-en="Speech Champion 1st" data-lang-zh="演讲冠军1">Juara 1 Pidato</h2>
+        <p class="modal-desc" data-lang-id="cert_3_desc" data-lang-en="1st Place Winner in Speech Competition" data-lang-zh="演讲比赛第一名获奖者">Pemenang Juara 1 dalam Kompetisi Pidato</p>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, name) {
+        var i, content = document.getElementsByClassName("tab-content"), btn = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < content.length; i++) content[i].style.display = "none";
+        for (i = 0; i < btn.length; i++) btn[i].classList.remove("active-tab");
+        document.getElementById(name).style.display = "grid";
+        evt.currentTarget.classList.add("active-tab");
+    }
+
+    function openModal(certId) {
+        document.getElementById(certId + 'Modal').classList.add('show');
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('show');
+    }
+
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.classList.remove('show');
+        }
+    }
+</script>
+
+    <section id="dokumentasi-proyek">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">
+            <span data-lang-id="doc_title" data-lang-en="Project" data-lang-zh="项目">Dokumentasi</span> 
+            <span data-lang-id="doc_subtitle" data-lang-en="Documentation" data-lang-zh="文档">Proyek</span>
+        </h2>
+        
+        <div class="doc-wrapper">
+            <div class="doc-container" id="docSlider">
+                <div class="doc-item"><img src="dokumen1.jpeg" alt="Dokumentasi 1"></div>
+                <div class="doc-item" style="border-color: var(--primary-accent);"><img src="dokumen2.jpeg" alt="Dokumentasi 2"></div>
+                <div class="doc-item"><img src="dokumen3.jpeg" alt="Dokumentasi 3"></div>
+                <div class="doc-item"><img src="dokumen 4.jpeg" alt="Dokumentasi 4"></div>
+                <div class="doc-item"><img src="dokumen5.jpeg" alt="Dokumentasi 5"></div>
+            </div>
+        </div>
+
+        <div class="doc-nav-btns">
+            <button onclick="moveSlider(-1)"><i class="fas fa-chevron-left"></i></button>
+            <button onclick="moveSlider(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+</section>
+
+    <!-- QUOTE SECTION -->
+    <section class="quote-section">
+        <div class="container">
+            <div class="quote-card" data-aos="zoom-in">
+                <div class="quote-icon">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="quote-text" data-lang-id="quote_text" data-lang-en="Coding gives me the ability to create, control and develop something from zero. For me, coding is not just a skill but a tool to shape the future" data-lang-zh="编程赋予了我从零开始创造、控制和开发某些东西的能力。对我来说，编程不仅仅是一种技能，而是塑造未来的工具">Coding memberi saya kemampuan untuk menciptakan, mengendalikan dan mengembangkan sesuatu dari nol. Bagi saya, coding bukan sekedar skill tapi alat untuk membentuk masa depan</p>
+                <p class="quote-author" data-lang-id="quote_author" data-lang-en="Nisa Widiatul Uhya" data-lang-zh="Nisa Widiatul Uhya">— Nisa Widiatul Uhya</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span data-lang-id="contact_hubungi" data-lang-en="Contact" data-lang-zh="联系">Hubungi</span> 
+                <span data-lang-id="contact_saya" data-lang-en="Me" data-lang-zh="我">Saya</span>
+            </h2>
+            <div class="contact-content">
+                <div class="glass-card" data-aos="fade-right" style="padding: 0; overflow: hidden; height: 350px; border-radius: 20px;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15886.123456789!2d95.95!3d5.38!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMjInNDguMCJOIDk1wrA1NycwMC4wIkU!5e0!3m2!1sid!2sid!4v1234567890" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg);" allowfullscreen=""></iframe>
+                </div>
+                <div class="contact-links">
+                    <a href="https://wa.me/6283180635347" target="_blank" class="social-link" data-aos="fade-right" data-aos-delay="100">
+                        <i class="fab fa-whatsapp" style="color: #22c55e; font-size: 1.5rem;"></i> 
+                        <span data-lang-id="contact_whatsapp" data-lang-en="WhatsApp" data-lang-zh="WhatsApp">WhatsApp</span>
+                    </a>
+                    <a href="https://tiktok.com/@nisawidiatuluhya" target="_blank" class="social-link" data-aos="fade-right" data-aos-delay="200">
+                        <i class="fab fa-tiktok" style="font-size: 1.5rem;"></i> 
+                        <span data-lang-id="contact_tiktok" data-lang-en="TikTok" data-lang-zh="抖音">TikTok</span>
+                    </a>
+                    <a href="https://instagram.com/nisawidiatuluhya" target="_blank" class="social-link" data-aos="fade-right" data-aos-delay="300">
+                        <i class="fab fa-instagram" style="color: #ef4444; font-size: 1.5rem;"></i> 
+                        <span data-lang-id="contact_instagram" data-lang-en="Instagram" data-lang-zh="Instagram">Instagram</span>
+                    </a>
+                    <a href="mailto:meunasahboro91@gmail.com" class="social-link" data-aos="fade-right" data-aos-delay="400">
+                        <i class="far fa-envelope" style="color: #3b82f6; font-size: 1.5rem;"></i> 
+                        <span data-lang-id="contact_gmail" data-lang-en="Gmail" data-lang-zh="Gmail">Gmail</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>©️ 2026 Nisa Widiatul Uhya | <span data-lang-id="footer_univ" data-lang-en="Jabal Ghafur University" data-lang-zh="杰巴尔加法大学">Univ. Jabal Ghafur</span></p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+
+        // LANGUAGE TRANSLATIONS
+        const translations = {
+            id: {
+                nav_home: 'Home',
+                nav_about: 'About',
+                nav_pendidikan: 'Pendidikan',
+                nav_showcase: 'Showcase',
+                nav_contact: 'Kontak',
+                hero_welcome: 'Welcome',
+                hero_to: 'To My',
+                hero_portfolio: 'Portfolio Website',
+                hero_desc_1: 'Mahasiswi Teknik Informatika',
+                hero_desc_2: 'Universitas Jabal Ghafur',
+                about_title: 'About',
+                about_me: 'Me',
+                about_hello: 'Hello, I\'m',
+                about_desc1: 'Saya mahasiswi Teknik Informatika di Universitas Jabal Ghafur. Memiliki antusiasme tinggi dalam membangun pengalaman digital yang menarik melalui pengembangan Web dan UI/UX Design.',
+                about_desc2: 'Website ini merupakan wadah bagi saya untuk merangkum seluruh hasil karya, riwayat akademik, serta kemampuan teknis yang saya miliki dalam satu portofolio profesional.',
+                btn_contact: 'Hubungi Saya',
+                btn_cv: 'Unduh CV (PDF)',
+                edu_riwayat: 'Riwayat',
+                edu_pendidikan: 'Pendidikan',
+                edu_1: 'MIN 29 IE LEUBEU',
+                edu_year_1: 'Lulus Tahun: 2018',
+                edu_2: 'MTsN NURUL HIKMAH',
+                edu_year_2: 'Lulus Tahun: 2021',
+                edu_3: 'MAN NURUL HIKMAH',
+                edu_year_3: 'Lulus Tahun: 2024',
+                edu_4: 'Univ. Jabal Ghafur',
+                edu_year_4: 'Teknik Informatika (Aktif)',
+                portfolio_title: 'Portfolio',
+                portfolio_showcase: 'Showcase',
+                tab_projects: 'Projects',
+                tab_certs: 'Certificates',
+                tab_tech: 'Tech Stack',
+                btn_visit: 'Kunjungi',
+                project_1_desc: 'Ojek Online Pidie.',
+                project_2_desc: 'web penjualan.',
+                project_3_desc: 'web layanan masyarakat.',
+                project_4_desc: 'parkir otomatis.',
+                project_5_desc: 'Toko Sembako.',
+                btn_view: 'Lihat',
+                cert_1: 'Juara kelas pesantren',
+                cert_1_desc: 'Pencapaian prestasi akademik di bidang pembelajaran pesantren',
+                cert_2: 'piagam KSM',
+                cert_2_desc: 'Penghargaan dari Kompetisi Olimpiade Sains Nasional',
+                cert_3: 'Juara 1 Pidato',
+                cert_3_desc: 'Pemenang Juara 1 dalam Kompetisi Pidato',
+                doc_title: 'Dokumentasi',
+                doc_subtitle: 'Proyek',
+                quote_text: 'Coding memberi saya kemampuan untuk menciptakan, mengendalikan dan mengembangkan sesuatu dari nol. Bagi saya, coding bukan sekedar skill tapi alat untuk membentuk masa depan',
+                quote_author: 'Nisa Widiatul Uhya',
+                contact_hubungi: 'Hubungi',
+                contact_saya: 'Saya',
+                contact_whatsapp: 'WhatsApp',
+                contact_tiktok: 'TikTok',
+                contact_instagram: 'Instagram',
+                contact_gmail: 'Gmail',
+                footer_univ: 'Univ. Jabal Ghafur'
+            },
+            en: {
+                nav_home: 'Home',
+                nav_about: 'About',
+                nav_pendidikan: 'Education',
+                nav_showcase: 'Showcase',
+                nav_contact: 'Contact',
+                hero_welcome: 'Welcome',
+                hero_to: 'To My',
+                hero_portfolio: 'Portfolio Website',
+                hero_desc_1: 'Computer Science Student',
+                hero_desc_2: 'Jabal Ghafur University',
+                about_title: 'About',
+                about_me: 'Me',
+                about_hello: 'Hello, I\'m',
+                about_desc1: 'I am a Computer Science student at Jabal Ghafur University. I have high enthusiasm in building attractive digital experiences through Web and UI/UX Design.',
+                about_desc2: 'This website is a platform for me to summarize all my works, academic history, and technical skills that I have in one professional portfolio.',
+                btn_contact: 'Contact Me',
+                btn_cv: 'Download CV (PDF)',
+                edu_riwayat: 'Education',
+                edu_pendidikan: 'History',
+                edu_1: 'MIN 29 IE LEUBEU',
+                edu_year_1: 'Graduated: 2018',
+                edu_2: 'MTsN NURUL HIKMAH',
+                edu_year_2: 'Graduated: 2021',
+                edu_3: 'MAN NURUL HIKMAH',
+                edu_year_3: 'Graduated: 2024',
+                edu_4: 'Jabal Ghafur University',
+                edu_year_4: 'Computer Science (Active)',
+                portfolio_title: 'Portfolio',
+                portfolio_showcase: 'Showcase',
+                tab_projects: 'Projects',
+                tab_certs: 'Certificates',
+                tab_tech: 'Tech Stack',
+                btn_visit: 'Visit',
+                project_1_desc: 'Online Ojek Pidie.',
+                project_2_desc: 'Sales Website.',
+                project_3_desc: 'Community Service Website.',
+                project_4_desc: 'Automatic Parking.',
+                project_5_desc: 'Grocery Store.',
+                btn_view: 'View',
+                cert_1: 'Class Champion',
+                cert_1_desc: 'Achievement in academic excellence during pesantren education',
+                cert_2: 'KSM Certificate',
+                cert_2_desc: 'Recognition from National Science Olympiad Competition',
+                cert_3: 'Speech Champion 1st',
+                cert_3_desc: '1st Place Winner in Speech Competition',
+                doc_title: 'Project',
+                doc_subtitle: 'Documentation',
+                quote_text: 'Coding gives me the ability to create, control and develop something from zero. For me, coding is not just a skill but a tool to shape the future',
+                quote_author: 'Nisa Widiatul Uhya',
+                contact_hubungi: 'Contact',
+                contact_saya: 'Me',
+                contact_whatsapp: 'WhatsApp',
+                contact_tiktok: 'TikTok',
+                contact_instagram: 'Instagram',
+                contact_gmail: 'Gmail',
+                footer_univ: 'Jabal Ghafur University'
+            },
+            zh: {
+                nav_home: '主页',
+                nav_about: '关于',
+                nav_pendidikan: '教育',
+                nav_showcase: '展示',
+                nav_contact: '联系',
+                hero_welcome: '欢迎',
+                hero_to: '来到我的',
+                hero_portfolio: '作品集网站',
+                hero_desc_1: '计算机科学学生',
+                hero_desc_2: '杰巴尔加法大学',
+                about_title: '关于',
+                about_me: '我',
+                about_hello: '你好，我是',
+                about_desc1: '我是杰巴尔加法大学计算机科学专业的学生。我对通过Web和UI/UX设计构建吸引人的数字体验充满热情。',
+                about_desc2: '这个网站是我的平台，用来总结我的所有作品、学术历史和我拥有的技术技能，形成一个专业作品集。',
+                btn_contact: '联系我',
+                btn_cv: '下载简历 (PDF)',
+                edu_riwayat: '教育',
+                edu_pendidikan: '历史',
+                edu_1: 'MIN 29 IE LEUBEU',
+                edu_year_1: '毕业: 2018',
+                edu_2: 'MTsN NURUL HIKMAH',
+                edu_year_2: '毕业: 2021',
+                edu_3: 'MAN NURUL HIKMAH',
+                edu_year_3: '毕业: 2024',
+                edu_4: '杰巴尔加法大学',
+                edu_year_4: '计算机科学（在读）',
+                portfolio_title: '作品集',
+                portfolio_showcase: '展示',
+                tab_projects: '项目',
+                tab_certs: '证书',
+                tab_tech: '技术栈',
+                btn_visit: '访问',
+                project_1_desc: '在线摩托出租',
+                project_2_desc: '销售网站',
+                project_3_desc: '社区服务网站',
+                project_4_desc: '自动停车',
+                project_5_desc: '杂货店',
+                btn_view: '查看',
+                cert_1: '班级冠军',
+                cert_1_desc: '在伊斯兰寄宿学校教育中取得学术成就',
+                cert_2: 'KSM证书',
+                cert_2_desc: '全国科学奥林匹克竞赛认证',
+                cert_3: '演讲冠军1',
+                cert_3_desc: '演讲比赛第一名获奖者',
+                doc_title: '项目',
+                doc_subtitle: '文档',
+                quote_text: '编程赋予了我从零开始创造、控制和开发某些东西的能力。对我来说，编程不仅仅是一种技能，而是塑造未来的工具',
+                quote_author: 'Nisa Widiatul Uhya',
+                contact_hubungi: '联系',
+                contact_saya: '我',
+                contact_whatsapp: 'WhatsApp',
+                contact_tiktok: '抖音',
+                contact_instagram: 'Instagram',
+                contact_gmail: 'Gmail',
+                footer_univ: '杰巴尔加法大学'
+            }
+        };
+
+        // Set Theme Function
+        function setTheme(theme) {
+            const html = document.documentElement;
+            const buttons = document.querySelectorAll('.theme-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if (theme === 'light') {
+                html.classList.add('light-mode');
+                buttons[1].classList.add('active');
+            } else {
+                html.classList.remove('light-mode');
+                buttons[0].classList.add('active');
+            }
+            
+            localStorage.setItem('theme', theme);
+        }
+
+        // Set Language Function
+        function setLanguage(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.querySelectorAll('[data-lang-id]').forEach(el => {
+                const key = el.getAttribute('data-lang-id');
+                if(translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // Load preferences on page load
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            const savedLang = localStorage.getItem('preferredLanguage') || 'id';
+            
+            setTheme(savedTheme);
+            
+            const langBtn = document.querySelector(`.lang-btn[onclick="setLanguage('${savedLang}')"]`);
+            if(langBtn) {
+                langBtn.click();
+            }
+        });
+
+        // Fungsi Slider Dokumentasi
+        let currentPos = 0;
+        const slider = document.getElementById('docSlider');
+        
+        function moveSlider(direction) {
+            const itemWidth = 320;
+            const maxScroll = slider.scrollWidth - slider.parentElement.offsetWidth;
+            
+            currentPos += direction * itemWidth;
+            
+            if (currentPos < 0) currentPos = 0;
+            if (currentPos > maxScroll) currentPos = maxScroll;
+            
+            slider.style.transform = `translateX(-${currentPos}px)`;
+        }
+    </script>
+</body>
+</html>
